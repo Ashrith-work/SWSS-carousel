@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup with Shashank - Minimal Carousel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FFFFFF;
+            --text-color: #000000;
+            --accent-yellow: #FACC15; 
+            --accent-red: #EF4444;    
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .carousel-wrapper {
+            background-color: var(--bg-color);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .ratio-square {
+            width: 500px; 
+            aspect-ratio: 1080 / 1080;
+        }
+
+        .ratio-portrait {
+            width: 440px; 
+            aspect-ratio: 1080 / 1350;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 12%;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Branding - S Logo */
+        .brand-header {
+            position: absolute;
+            top: 6%;
+            left: 8%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .logo-circle {
+            width: 32px;
+            height: 32px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .handle {
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: -0.01em;
+            color: #000;
+        }
+
+        /* Typography - Smaller Sizes */
+        .hook-text {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .body-text {
+            font-size: 1.45rem;
+            line-height: 1.45;
+            font-weight: 400;
+            color: #1a1a1a;
+        }
+
+        .heading-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .bullet-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 1.3rem;
+            margin-bottom: 0.7rem;
+            font-weight: 500;
+        }
+
+        .highlight-yellow {
+            background-color: var(--accent-yellow);
+            padding: 0 6px;
+            border-radius: 2px;
+        }
+
+        .text-red {
+            color: var(--accent-red);
+        }
+
+        /* Nav Elements */
+        .dots {
+            position: absolute;
+            bottom: 6%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 50%;
+        }
+
+        .dot.active {
+            background: #000;
+            width: 18px;
+            border-radius: 10px;
+        }
+
+        .slide-num {
+            position: absolute;
+            top: 6.5%;
+            right: 8%;
+            font-size: 0.8rem;
+            font-weight: 600;
+            opacity: 0.3;
+        }
+
+        .controls-bar {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: #f9fafb;
+            border-color: #999;
+        }
+
+        .toggle-btn {
+            background: #000;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mb-6 flex gap-4">
+        <button id="toggleRatio" class="toggle-btn">Switch to Portrait (1080x1350)</button>
+    </div>
+
+    <!-- Main Viewport -->
+    <div id="carouselWrapper" class="carousel-wrapper ratio-square">
+        
+        <!-- Brand Header -->
+        <div class="brand-header">
+            <div class="logo-circle">S</div>
+            <span class="handle">startupwithshashank</span>
+        </div>
+
+        <div id="slideCounter" class="slide-num">1 / 10</div>
+
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <h1 class="hook-text">“Entrepreneurship is sold as <span class="text-yellow-500">freedom</span>.”</h1>
+            <p class="body-text mt-4">But nobody talks about the pressure.</p>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+            <h1 class="body-text font-bold mb-6">People think entrepreneurship means:</h1>
+            <div>
+                <div class="bullet-point"><span>•</span> Work anytime</div>
+                <div class="bullet-point"><span>•</span> Travel anytime</div>
+                <div class="bullet-point"><span>•</span> No boss</div>
+                <div class="bullet-point"><span>•</span> Easy money</div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <p class="body-text">Truth: You don’t escape pressure.</p>
+            <h1 class="hook-text mt-4">You just change <span class="bg-yellow-300 px-1">who you are responsible for</span>.</h1>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <p class="body-text">Employees depend on your decisions for their <span class="highlight-yellow font-bold">livelihood</span> and <span class="highlight-yellow font-bold">stability</span>.</p>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+            <p class="body-text">Customers trust your brand. One bad decision breaks the reputation and trust built over years.</p>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <p class="body-text font-bold mb-4">Every choice you make can:</p>
+            <div class="text-red">
+                <div class="bullet-point"><span>•</span> Lose money</div>
+                <div class="bullet-point"><span>•</span> Create stress</div>
+                <div class="bullet-point"><span>•</span> Affect people’s lives</div>
+            </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide">
+            <h2 class="heading-text">No Off Switch</h2>
+            <p class="body-text">A job ends at 6 PM.</p>
+            <p class="body-text mt-4 font-bold"><span class="highlight-yellow">A business follows you</span> to dinner, vacations, and even sleep.</p>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide">
+            <h2 class="heading-text bg-black text-white px-4 py-1 inline-block">Emotional Strength</h2>
+            <p class="body-text mt-6">Entrepreneurship is exciting, but it is also <span class="italic">mentally demanding.</span></p>
+        </div>
+
+        <!-- Slide 9 -->
+        <div class="slide">
+            <h1 class="hook-text">Freedom comes <span class="underline">after</span> you learn to carry responsibility without complaining.</h1>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="slide text-center items-center">
+            <p class="body-text mb-2">“Freedom seekers quit.”</p>
+            <h1 class="hook-text uppercase tracking-tighter">Responsibility takers <span class="highlight-yellow">build.</span></h1>
+        </div>
+
+        <!-- Pagination -->
+        <div class="dots" id="dotContainer"></div>
+    </div>
+
+    <!-- Nav Controls -->
+    <div class="controls-bar">
+        <button onclick="prevSlide()" class="nav-btn">Prev</button>
+        <button onclick="nextSlide()" class="nav-btn">Next</button>
+    </div>
+
+    <script>
+        let currentIdx = 0;
+        let isPortrait = false;
+        const slides = document.querySelectorAll('.slide');
+        const wrapper = document.getElementById('carouselWrapper');
+        const toggleBtn = document.getElementById('toggleRatio');
+        const counter = document.getElementById('slideCounter');
+        const dotContainer = document.getElementById('dotContainer');
+
+        // Build navigation dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = `dot ${i === 0 ? 'active' : ''}`;
+            dotContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateCarousel() {
+            slides.forEach((s, i) => {
+                s.classList.toggle('active', i === currentIdx);
+                dots[i].classList.toggle('active', i === currentIdx);
+            });
+            counter.innerText = `${currentIdx + 1} / ${slides.length}`;
+        }
+
+        function nextSlide() {
+            if (currentIdx < slides.length - 1) {
+                currentIdx++;
+                updateCarousel();
+            }
+        }
+
+        function prevSlide() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                updateCarousel();
+            }
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            isPortrait = !isPortrait;
+            if (isPortrait) {
+                wrapper.classList.remove('ratio-square');
+                wrapper.classList.add('ratio-portrait');
+                toggleBtn.innerText = "Switch to Square (1080x1080)";
+            } else {
+                wrapper.classList.remove('ratio-portrait');
+                wrapper.classList.add('ratio-square');
+                toggleBtn.innerText = "Switch to Portrait (1080x1350)";
+            }
+        });
+
+        // Keyboard arrows support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
